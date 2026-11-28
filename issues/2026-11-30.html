@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 1주차 다다다</title>
+<!-- 발송 2026-11-29 VOL.07 -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: 크레용 띠 표지 → 세 아이 요약 → 한눈에 보는 이번 주(요일표) → 도전 재료 → 고정 탭(놀이·영상·체험·건강) + 아이별 토글 → 둥근 카드 → 장보기 목록 → 달력 → 출처 */
+:root{
+  color-scheme:only light;
+  --bg:#fff8f1; --paper:#ffffff; --fg:#3a3040; --muted:#857a88; --line:#f1e4dc;
+  --coral:#ff7f6e; --coral-soft:#ffe6e1; --sky:#4fa3e8; --sky-soft:#e1f0fd; --leaf:#3fb37f; --leaf-soft:#dff6ea; --sun:#ffbf3c; --sun-soft:#fff3d4; --grape:#a98bff; --grape-soft:#efe9ff;
+  --display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --body:"Gowun Dodum",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --r:24px; --shadow:0 4px 14px rgba(255,127,110,.12);
+}
+*{box-sizing:border-box}
+body{background:var(--bg) radial-gradient(circle,#ffd9cf 1.4px,transparent 1.6px) 0 0/22px 22px;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:8px}
+
+/* 표지 */
+.cover{background:linear-gradient(160deg,#fff 0%,#fff1ec 60%,#fff6dc 100%);border-radius:30px;padding:30px 22px 24px;position:relative;overflow:hidden;border:2px solid #ffd6cc;box-shadow:var(--shadow)}
+.floaty{position:absolute;font-size:26px;opacity:.9;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.floaty{animation:bob 3.2s ease-in-out infinite}.floaty:nth-of-type(2n){animation-delay:-1.4s}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
+  background:linear-gradient(90deg,var(--coral) 0 20%,var(--sun) 20% 40%,var(--leaf) 40% 60%,var(--sky) 60% 80%,var(--grape) 80% 100%)}
+.issue{padding-right:90px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12px;background:var(--coral-soft);color:var(--fg)}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,10vw,58px);line-height:1;margin:12px 0 6px;letter-spacing:-.01em}
+.cover h1 span{color:var(--coral)}
+.cover p{margin:0;color:var(--muted);max-width:46ch;position:relative;z-index:1;padding-right:64px}
+.deco{position:absolute;right:-8px;bottom:-16px;width:104px;height:104px;pointer-events:none;opacity:.95}
+@media (min-width:560px){.cover p{padding-right:0}.deco{width:128px;height:128px}}
+
+h2{font-family:var(--display);font-weight:400;font-size:23px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .e{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow);font-size:18px}
+.cap{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* 세 아이 */
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.kid{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;min-width:0}
+.kid .dot{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1}
+.kid b{font-family:var(--display);font-weight:400;font-size:17px;display:block;line-height:1.3}
+.kid small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.kid p{margin:2px 0 0;font-size:14px}
+
+/* 요일표 */
+.plan ul{margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plan li{list-style:none;display:grid;grid-template-columns:62px 1fr;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:9px 14px;align-items:baseline}
+.plan li{box-shadow:var(--shadow)}
+.plan li.we{background:var(--sun-soft)}
+.plan .d{font-family:var(--display);font-size:16px;color:var(--coral);white-space:nowrap}
+.plan .d small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
+.plan .t{font-size:14px;min-width:0}
+.plan .t i{font-style:normal;font-size:11px;border-radius:999px;padding:0 7px;margin-right:4px;white-space:nowrap}
+.i4{background:var(--coral-soft)} .i9{background:var(--sky-soft)} .iall{background:var(--leaf-soft)}
+
+/* 탭 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;flex-direction:column;gap:8px}
+.tabrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{all:unset;cursor:pointer;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 2px;font-family:var(--display);font-size:15px;line-height:1.2;min-width:0}
+.tab small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 0 #e5604f}
+.tab[aria-selected="true"] small{color:var(--paper);opacity:.9}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.seg button[aria-pressed="true"]{background:var(--grape);border-color:var(--grape);color:#fff}
+
+.lead{background:var(--grape-soft);border-radius:var(--r);padding:14px 16px;font-size:14px}
+.lead b{font-family:var(--display);font-weight:400;font-size:18px;display:block}
+
+/* 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.who{font-size:11px;border-radius:999px;padding:1px 9px}
+.who.k4{background:var(--coral-soft)} .who.k9{background:var(--sky-soft)} .who.all{background:var(--leaf-soft)}
+.kind{font-size:11px;border-radius:999px;padding:1px 9px;background:var(--sun-soft)}
+.tag{font-size:11px;border-radius:999px;padding:1px 9px;border:1px dashed var(--line);color:var(--muted)}
+.card h3{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.card .by{font-size:13px;color:var(--muted);margin-top:-4px}
+.card p{margin:0;font-size:14px}
+.mats{display:flex;flex-wrap:wrap;gap:5px}
+.mats span{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 8px}
+.steps{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.tip{font-size:13px;background:var(--bg);border-radius:12px;padding:8px 10px}
+.tip b{font-weight:400;color:var(--coral)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.links a{font-size:13px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--coral)}
+.hot{border:2px solid var(--coral)}
+.hot .star{font-size:11px;color:#fff;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:999px;padding:1px 9px}
+
+/* 장보기 */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.shop div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.shop b{font-family:var(--display);font-weight:400;font-size:17px;display:block;margin-bottom:4px}
+.shop ul{margin:0;padding-left:18px;font-size:14px}
+
+/* 달력 */
+.cal ul{margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cal li{list-style:none;display:grid;grid-template-columns:84px 1fr;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.cal .d{font-family:var(--display);color:var(--coral);font-variant-numeric:tabular-nums}
+.cal a{color:var(--sky)}
+
+.sources{font-size:13px;color:var(--muted)}
+.sources ul{padding-left:18px;margin:6px 0 0;display:flex;flex-direction:column;gap:3px}
+.sources a{color:var(--sky)}
+.note{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+.dare .dcard{background:var(--sun-soft);border:2px solid var(--sun);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.dhead{display:flex;gap:12px;align-items:center}.demo{font-size:34px;line-height:1}
+.dhead small{display:block;color:var(--muted);font-size:12px}.dhead b{font-family:var(--display);font-weight:400;font-size:26px}
+.dare p{margin:0;font-size:14px}.dare h3{font-family:var(--display);font-weight:400;font-size:19px;margin:4px 0 0}.dare h3 span{font-family:var(--body);font-size:12px;color:var(--muted)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}.ladder span{font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.thumb{display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--sun-soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"▶";position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(255,127,110,.92);color:#fff;display:grid;place-items:center;font-size:18px;padding-left:3px;box-sizing:border-box}
+.card .ch{font-size:12px;color:var(--muted)}
+/* 폰 브라우저 강제 다크모드에서도 밝게 */
+html,body{color-scheme:only light;forced-color-adjust:none;}
+</style>
+<body>
+
+
+<div class="wrap">
+<header class="cover">
+  <div class="issue"><span class="pill">VOL.07</span><span>2026년 11월 30일(월) – 12월 6일(일)</span></div>
+  <span class="floaty" style="right:20px;top:30px">🎄</span><span class="floaty" style="right:58px;top:72px">🥕</span><span class="floaty" style="right:16px;top:104px">⭐</span>
+  <h1>12월 1주차<br><span>다다다</span>❤️</h1>
+  <p>12월이 시작되는 주예요. 크리스마스까지 하루씩 떼는 종이 사슬과 종이봉투 루돌프, 다연이의 12월 달력 규칙 찾기와 소금 결정 키우기, 한겨울에 더 달아지는 도전 재료 당근, 5주째 늘고 있는 독감 소식, 주말 무료 미술관과 독립기념관을 한 장에 모았어요.</p>
+  <svg class="deco" viewBox="0 0 128 128" aria-hidden="true">
+    <path d="M40 46 L88 46 L66 118 Q64 122 62 118 Z" fill="#ff9a3c" stroke="#e5781f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M52 64 H62 M58 82 H66 M60 98 H64" stroke="#e5781f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M64 44 Q56 26 44 22 M64 44 Q66 22 64 12 M64 44 Q74 26 86 22" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="56" cy="56" r="3" fill="var(--fg)"/><circle cx="72" cy="56" r="3" fill="var(--fg)"/>
+    <path d="M58 66 Q64 72 70 66" fill="none" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<section aria-label="이번 주 세 아이">
+  <h2><span class="e">👧</span>이번 주 세 아이</h2>
+  <div class="kids">
+    <div class="kid"><span class="dot" style="background:var(--coral-soft)">👭</span><div><small>다솔·다정 · 2022년생 쌍둥이 · 만4세반</small><b>크리스마스를 하루씩 세는 주</b><p>월요일에 각자 숫자 고리 사슬을 만들어 매일 하나씩 떼어요. 화요일엔 종이봉투로 루돌프 인형을, 금요일엔 산타가 되어 선물 배달 코스를 달려요.</p></div></div>
+    <div class="kid"><span class="dot" style="background:var(--sky-soft)">🎒</span><div><small>다연 · 2017년생 · 초등 3학년</small><b>규칙을 찾고, 결정을 기다리는 주</b><p>월요일에 소금물을 만들어 실에 소금 결정이 자라는 걸 한 주 동안 관찰해요. 화요일엔 12월 달력을 직접 그려 숨은 숫자 규칙을 찾아요.</p></div></div>
+    <div class="kid"><span class="dot" style="background:var(--leaf-soft)">💛</span><div><small>이번 주 함께하는 것</small><b>목요일 당근 꽃 주먹밥</b><p>다솔·다정이는 모양 틀로 당근 꽃 찍기, 다연이는 밥 양념과 주먹밥 빚기 담당이에요. 남은 당근 꼭지는 물에 담가 새싹을 키워요.</p></div></div>
+  </div>
+</section>
+
+<section class="plan" aria-label="한눈에 보는 이번 주">
+  <h2><span class="e">🗓️</span>한눈에 보는 이번 주</h2>
+  <ul>
+    <li><span class="d">월<small>11.30</small></span><span class="t"><i class="i4">👭 다솔·다정</i>크리스마스 숫자 사슬 만들기 <i class="i9">🎒 다연</i>소금 결정 키우기 시작</span></li>
+    <li><span class="d">화<small>12.1</small></span><span class="t"><i class="i4">👭 다솔·다정</i>종이봉투 루돌프 인형 · 사슬 첫 고리 떼기 <i class="i9">🎒 다연</i>12월 달력 규칙 찾기</span></li>
+    <li><span class="d">수<small>12.2</small></span><span class="t"><i class="i9">🎒 다연</i>골판지 실 감기 별 장식 <i class="iall">🛒</i>당근 사 오기</span></li>
+    <li><span class="d">목<small>12.3</small></span><span class="t"><i class="iall">💛 셋이</i>🥕 도전 재료 당근 꽃 주먹밥 · 당근 꼭지 물 키우기 시작</span></li>
+    <li><span class="d">금<small>12.4</small></span><span class="t"><i class="i4">👭 다솔·다정</i>산타 선물 배달 코스 <i class="i9">🎒 다연</i>소금 결정 관찰 기록 마무리</span></li>
+    <li class="we"><span class="d">토<small>12.5</small></span><span class="t"><i class="iall">💛 셋이</i>천안시립미술관 (무료) or 도고아트홀 12월 기획공연</span></li>
+    <li class="we"><span class="d">일<small>12.6</small></span><span class="t"><i class="iall">💛 셋이</i>독립기념관 (무료, 16시 입장 마감) · 페트병 볼링</span></li>
+  </ul>
+  <p class="cap">평일은 저녁 20분 안쪽 놀이로, 나들이는 주말로 몰았어요. 월요일에 시작한 숫자 사슬과 소금 결정은 한 주 내내 "오늘은 어떻게 됐지?" 하고 들여다보는 재미가 되고, 목요일 당근 꼭지는 다음 주까지 새싹으로 이어져요.</p>
+</section>
+
+<section class="dare" aria-label="이번 주 도전 재료">
+  <h2><span class="e">🥄</span>이번 주 도전 재료</h2>
+  <div class="dcard">
+    <div class="dhead"><span class="demo">🥕</span><div><small>추운 겨울엔 잎으로 갈 영양분이 뿌리로 몰려 맛이 더 들어요</small><b>당근</b></div></div>
+    <p>시금치 다음은 늘 보지만 골라내기 쉬운 당근이에요. 제주 당근은 보통 12월부터 이듬해 3월까지 거두는 한겨울 채소예요. 날당근은 쓴맛과 향이 있어 처음엔 부드럽게 익혀 잘게 넣는 게 좋대요. 그래서 이번엔 꽃 모양으로 찍어 보는 재미를 더했어요. 목표는 "다 먹기"가 아니라 "내가 찍은 꽃 한 송이"예요.</p>
+    <h3>🌸 당근 꽃 주먹밥 <span>준비 10분 + 빚기 10분</span></h3>
+    <div class="mats"><span>당근 1개</span><span>따뜻한 밥 2공기</span><span>참기름 조금</span><span>소금 아주 약간</span><span>김가루 (선택)</span><span>꽃·별 모양 쿠키 틀 2개</span><span>위생 장갑</span></div>
+    <ol class="steps"><li>엄마: 당근을 껍질째 깨끗이 씻어 반은 0.5cm 두께로 동그랗게 썰고, 반은 잘게 다지기. 둘 다 끓는 물에 부드러워질 만큼 익혀 식히기</li><li>다솔·다정: 동그란 당근 조각을 각자 도마에 놓고 쿠키 틀로 꾹 눌러 꽃·별 찍기. 찍고 남은 자투리는 볼에 모아요</li><li>다연: 밥에 다진 당근과 자투리, 참기름과 소금을 아주 조금 넣고 주걱으로 섞은 뒤, 위생 장갑을 끼고 한 입 크기로 동글동글 빚기</li><li>셋이: 주먹밥 위에 각자 찍은 당근 꽃을 하나씩 꾹 올리고 "누구 꽃이 제일 예쁜지" 접시에 꽃밭처럼 늘어놓기</li></ol>
+    <div class="tip"><b>편식 팁</b> 요리 전에 날당근 한 조각과 익힌 당근 한 조각을 나란히 놓고 손가락으로 눌러 보게 해요. 익히면 말랑해지고 색이 더 선명해지는 걸 보면 덜 낯설어져요. 다연이는 당근 꼭지를 물 접시에 담가 새싹이 며칠 만에 나는지 세어 봐요. 안 먹어도 "꽃을 이렇게 예쁘게 찍었네!", "주먹밥을 동글게 잘 빚었네!" 하고 칭찬해 주세요.</div>
+    <div class="ladder"><span>👀 주황색 보기</span><span>✋ 말랑한 조각 만지기</span><span>👃 냄새</span><span>👅 핥아보기</span><span>😋 한 입</span></div>
+    <p class="cap">세 아이가 어디까지 왔는지 사다리에서 짚어 보며 칭찬해 주세요. 당근은 색이 선명하고 진하며 표면이 매끈한 것, 너무 크지 않은 것을 고르래요. 남은 당근은 씻어 물기를 닦고 신문지에 싸서 지퍼백에 넣어 냉장 보관해요.</p>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="섹션">
+  <div class="tabrow" role="tablist" id="tabs"></div>
+  <div class="seg" id="seg"></div>
+</nav>
+
+<div class="lead" id="lead"></div>
+<div class="grid" id="grid"></div>
+
+<section aria-label="이번 주 장보기">
+  <h2><span class="e">🧺</span>이번 주 장보기</h2>
+  <div class="shop">
+    <div><b>🛒 마트</b><ul><li>당근 2개 (도전 재료 1개 + 꼭지 키우기·관찰용 1개)</li><li>밥 · 참기름 · 김가루</li><li>굵은 소금 또는 꽃소금 한 컵 (소금 결정)</li></ul></div>
+    <div><b>✏️ 문구</b><ul><li>색지 여러 장, 풀, 네임펜 (숫자 사슬)</li><li>종이봉투 2장, 갈색·빨강 색지, 눈 스티커 (루돌프)</li><li>털실 또는 무명실, 나무젓가락, 투명 컵 (소금 결정)</li><li>A4, 자, 색연필 (12월 달력)</li><li>골판지 상자 조각, 털실 (실 감기 별)</li><li>꽃·별 쿠키 틀 2개, 빈 페트병 6개 (볼링)</li></ul></div>
+    <div><b>🧣 겨울 준비</b><ul><li>독감 접종 아직이면 예약</li><li>손 소독제·마스크 (주말 나들이)</li><li>독립기념관은 12월 16시 입장 마감</li></ul></div>
+  </div>
+</section>
+
+<section class="cal" aria-label="이번 주 달력">
+  <h2><span class="e">📌</span>이번 주 달력</h2>
+  <ul>
+    <li><span class="d">11.27 발표</span><span>독감 47주(11.15~21) 외래 의심 환자 1천 명당 41.1명, 5주 연속 증가. 병원 입원 환자 한 주 970명 <a href="https://www.sedaily.com/article/20119865" target="_blank" rel="noopener">서울경제</a></span></li>
+    <li><span class="d">12.1 (화)</span><span>12월 시작. 다솔·다정이 숫자 사슬 첫 고리를 떼고, 다연이는 12월 달력을 그려요</span></li>
+    <li><span class="d">12.5~12.25</span><span>도고아트홀 12월 기획 공연(아동·가족), 전석 5,000원. 날짜별 공연은 예매 페이지에서 확인 <a href="https://campingfriend.co.kr/culture/409286" target="_blank" rel="noopener">공연 안내</a></span></li>
+    <li><span class="d">~12.20</span><span>천안시립미술관 《눈금 없는 자(尺): 분류 이전의 것들》 화~일 10~18시, 무료 <a href="https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76326" target="_blank" rel="noopener">문화체육관광부</a></span></li>
+    <li><span class="d">12.6 (일)</span><span>독립기념관 동절기(11~2월) 09:30~17:00, 입장 마감 16:00, 무료 · 월요일 휴무 <a href="https://mom-mom.net/travel/places/64dc7ed9067b0031e512ce71" target="_blank" rel="noopener">이용 안내</a></span></li>
+  </ul>
+</section>
+
+<section class="sources" aria-label="출처">
+  <h2><span class="e">🔗</span>이번 호를 만든 자료</h2>
+  <ul id="srclist"></ul>
+  <p class="note">놀이는 집에 있는 재료로 Claude가 짠 거예요. 요금·운영 시간은 출처 기준이라 바뀔 수 있으니 출발 전에 한 번 더 확인해 주세요. 발달·건강 내용은 일반적인 기준이라 아이마다 다를 수 있어요. 걱정되는 점은 소아청소년과와 상담해 주세요. 반과 학년은 출생연도로 계산하고 매년 3월에 자동으로 올라가요.</p>
+</section>
+</div>
+
+<script>
+const SRC=[
+ ["독감 의심환자 5주 연속 증가, 47주 41.1명·입원 970명 (서울경제·질병관리청, 2026.11.27)","https://www.sedaily.com/article/20119865"],
+ ["2026-2027절기 인플루엔자 유행주의보 발령 (질병관리청, 2026.9.11)","https://www.kdca.go.kr/bbs/kdca/41/312593/artclView.do"],
+ ["구좌 당근 · 수확 시기, 고르기와 보관, 조리 팁 (경인일보, 2021.1.20)","https://www.kyeongin.com/article/1535221"],
+ ["제주 당근 출하 시기 (JIBS, 2023.11.21)","https://www.jibs.co.kr/news/articles/articlesDetail/35453"],
+ ["천안시립미술관 《눈금 없는 자》 전시 정보 (문화체육관광부)","https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76326"],
+ ["천안시립미술관 참여형 문화프로그램 · 키즈 워크숍 (충청매일, 2026.10.15)","https://www.ccdn.co.kr/news/articleView.html?idxno=1104995"],
+ ["천안시립미술관 이용 안내 (유가크루)","https://www.yugacrew.com/chungnam/cheonan/museum/205_1"],
+ ["독립기념관 이용 안내 (맘맘)","https://mom-mom.net/travel/places/64dc7ed9067b0031e512ce71"],
+ ["도고아트홀 2026년 12월 기획 공연 안내","https://campingfriend.co.kr/culture/409286"]
+];
+const TABS=[{id:"play",name:"🎨 놀이",sub:"만들기·실험"},{id:"video",name:"📺 영상",sub:"유튜브"},{id:"go",name:"🚗 체험",sub:"나들이"},{id:"grow",name:"🌱 건강",sub:"챙길 것"}];
+const WHO={k4:"👭 다솔·다정",k9:"🎒 다연",all:"💛 셋이 함께"};
+const KIND={make:"✂️ 만들기",cook:"🍳 요리",sci:"🔬 수학·실험",move:"🏃 몸놀이",know:"🔍 지식",story:"📖 이야기",how:"✂️ 만들기 영상"};
+const LEAD={
+ play:"12월이 시작되는 한 주예요. 다솔·다정이는 크리스마스까지 하루씩 떼는 숫자 사슬과 루돌프 인형, 산타 배달 놀이를, 다연이는 소금 결정을 키우고 12월 달력에서 숫자 규칙을 찾아요. 다솔·다정이 놀이는 재료를 두 세트 준비하면 다툼이 줄어요.",
+ video:"이번 주도 영상을 쉬어 가요. 영상마다 유튜브 공식 확인(oembed)으로 제목·채널을 확인한 것만 싣는데, 이번에도 그 확인 창구가 열리지 않아 확인 안 된 링크는 넣지 않았어요. 확인되는 대로 다시 골라 올게요.",
+ go:"독감이 5주째 늘고 있어 이번 주말도 가까운 실내·무료 위주로 골랐어요. 토요일엔 천안시립미술관 전시를 보거나 도고아트홀 12월 공연을, 일요일엔 독립기념관에 가요. 세 곳 모두 월요일엔 쉬어요.",
+ grow:"독감 외래 의심 환자가 5주 연속 늘었고, 입원 환자는 3주 만에 2배가 넘었어요. 사람 많은 곳에선 손 씻기와 마스크를 챙겨 주세요."
+};
+// [탭, 대상, 종류, 제목, 부제, 설명, 태그[], 준비물[], 순서[], 팁, 링크[[라벨,URL]], 픽, 유튜브ID, 채널]
+const D=[
+ ["play","k4","make","크리스마스 숫자 사슬","월요일 · 하루 한 고리씩 떼기","색지 띠로 고리를 이어 각자 숫자 사슬을 만들고, 12월 1일부터 매일 저녁 한 고리씩 떼어 크리스마스까지 남은 날을 눈으로 세요.",["평일 저녁 20분","쉬움"],["색지 띠 (엄마가 미리 잘라 두기)","풀 또는 스테이플러 (엄마)","네임펜","이름표"],["엄마가 색지 띠에 1부터 25까지 숫자를 크게 써 두기 (두 세트)","다솔·다정이가 숫자 순서대로 띠를 고리로 말아 풀로 붙이며 사슬 잇기 (25가 맨 위)","각자 이름표를 달아 벽에 걸고, 화요일 저녁부터 맨 아래 1번 고리부터 하나씩 떼기"],"고리를 뗄 때마다 \"이제 몇 개 남았지?\" 같이 세어 봐요. 25개가 힘들면 엄마가 반을 이어 주고, 숫자 읽기는 아이가 하게 해요.",[]],
+ ["play","k4","make","종이봉투 루돌프 인형","손에 끼우는 인형극","종이봉투 바닥을 얼굴로 삼아 갈색 뿔과 빨간 코를 붙이면 손에 끼워 말하는 루돌프 인형이 돼요.",["평일 저녁 20분","쉬움"],["종이봉투 2장","갈색·빨강 색지","눈 스티커","풀","가위 (엄마)"],["엄마가 갈색 색지에 두 손바닥을 대고 따라 그려 오려 주기 (손바닥 = 뿔)","봉투 바닥 접힌 면에 눈 스티커와 빨간 동그라미 코를 붙이고, 위쪽에 손바닥 뿔 붙이기","봉투에 손을 넣어 입을 뻐끔뻐끔하며 \"내 이름은 ○○ 루돌프!\" 소개하기"],"둘의 루돌프에게 각자 이름을 지어 주게 해요. 다연이가 산타 역할을 맡아 짧은 인형극을 해 주면 더 신나요.",[]],
+ ["play","k4","move","산타 선물 배달 코스","금요일 · 거실 장애물 놀이","쿠션 다리를 건너고 의자 터널을 지나 '집'으로 정한 바구니에 선물(양말 뭉치)을 배달해요.",["평일 저녁 15분","준비물 간단"],["양말 뭉치 몇 개","쿠션 3~4개","의자 1개","바구니 2개"],["바닥에 쿠션을 징검다리처럼 놓고, 의자 아래를 터널로, 끝에 바구니 '집' 두 개 놓기","산타가 된 다솔·다정이가 선물 하나씩 들고 코스를 지나 집에 넣고 돌아오기","\"빨간 지붕 집에 2개!\"처럼 엄마가 주문을 내면 개수를 맞춰 배달하기"],"빨리 하기보다 \"주문한 개수 맞추기\"를 목표로 해요. 미끄러운 바닥에선 쿠션 대신 마스킹테이프로 징검다리를 그려요.",[]],
+ ["play","k9","sci","12월 달력 직접 그리기","숨은 숫자 규칙 찾기","12월 1일이 화요일이라는 것만 알고 A4에 12월 달력을 그린 뒤, 세로로 7씩 커지는 규칙과 크리스마스 요일을 찾아요.",["평일 저녁 20분","보통"],["A4","자","색연필","가족 일정 메모"],["자로 7칸 × 5줄 표를 그리고 맨 위에 일~토 요일 쓰기","화요일 칸에 1을 쓰고 31까지 차례로 채운 뒤, 세로 한 줄을 골라 숫자가 얼마씩 커지는지 찾기","크리스마스(25일)와 가족 생일·방학식 같은 날을 색칠하고, \"오늘부터 며칠 남았는지\" 계산하기"],"\"1일이 화요일이면 8일은?\" 하고 달력 없이 먼저 맞혀 보게 해요. 다솔·다정이 숫자 사슬과 남은 날 수가 같은지 맞춰 보면 언니 역할이 뿌듯해요.",[],1],
+ ["play","k9","sci","소금 결정 키우기","월요일 시작 · 금요일까지 관찰","뜨거운 물에 소금을 녹일 수 있을 만큼 녹이고 실을 늘어뜨려 두면, 며칠 동안 물이 마르며 실에 하얀 소금 결정이 자라요.",["월요일 20분 + 매일 1분 관찰","보통"],["굵은 소금 또는 꽃소금","따뜻한 물","투명 컵","털실이나 무명실","나무젓가락","관찰 기록 종이"],["엄마가 컵에 따뜻한 물을 붓고, 다연이가 소금을 한 숟가락씩 넣으며 더 이상 녹지 않고 바닥에 남을 때까지 젓기","나무젓가락에 실을 묶어 컵 위에 걸치고 실 끝이 물에 잠기게 한 뒤, 흔들리지 않는 곳에 두기","화~금 매일 같은 시간에 실을 들여다보고 결정 모양과 크기를 그림으로 기록하기"],"\"몇 숟가락에서 더 안 녹았어?\"를 기록해 두면 좋아요. 뜨거운 물은 엄마가 다루고, 컵은 다솔·다정이 손이 닿지 않는 곳에 두세요.",[]],
+ ["play","k9","make","골판지 실 감기 별","수요일 · 크리스마스 장식","골판지를 별 모양으로 오리고 가장자리에 홈을 낸 뒤, 털실을 이리저리 감아 무늬가 생기는 별 장식을 만들어요.",["평일 저녁 20분","보통"],["골판지 상자 조각","털실 2~3색","가위","연필","테이프"],["골판지에 별을 그려 오리고, 다섯 꼭짓점과 오목한 곳에 가위로 1cm 홈 내기","털실 끝을 뒤에 테이프로 붙이고, 홈에 걸며 이 꼭짓점에서 저 꼭짓점으로 감기","색을 바꿔 한 번 더 감은 뒤 끝을 묶고, 고리를 달아 창문에 걸기"],"꼭짓점을 몇 칸씩 건너뛰며 감느냐에 따라 무늬가 달라져요. 하나 건너, 둘 건너 감아 보고 어떤 무늬가 나오는지 비교해 봐요.",[]],
+ ["play","all","sci","당근 꼭지 새싹 키우기","목요일 · 다음 주까지 관찰","요리하고 남은 당근 꼭지를 물 접시에 담가 두면 위에서 초록 새싹이 올라와요. 셋이 각자 꼭지 하나씩 맡아요.",["5분 + 매일 물 갈기","쉬움"],["당근 꼭지 (윗부분 2cm)","얕은 접시 3개","물","이름표"],["당근 윗부분을 2cm쯤 남겨 자르고 각자 접시에 올리기","꼭지가 반쯤 잠기게 물을 붓고 햇빛 드는 창가에 두기","매일 물을 갈아 주며 누구 새싹이 먼저 나는지 지켜보기"],"다솔·다정이는 물 갈기 담당, 다연이는 새싹 난 날과 길이를 기록해요. \"우리가 먹은 당근이 다시 자라네!\"가 다음 당근 한 입의 이야기 거리가 돼요.",[]],
+ ["play","all","move","페트병 볼링","일요일 · 거실 몸놀이","빈 페트병 6개를 세워 두고 양말 공이나 말랑한 공을 굴려 쓰러뜨려요. 쓰러뜨린 개수는 다연이가 기록해요.",["주말 20분","준비물 간단"],["빈 페트병 6개 (물 조금 넣기)","말랑한 공 또는 양말 뭉치","마스킹테이프","점수 종이"],["페트병에 물을 조금씩 넣어 세모 모양(1-2-3)으로 세우기","테이프 출발선에서 한 사람씩 두 번씩 굴리기 (다솔·다정이는 한 걸음 앞에서)","쓰러진 개수를 다연이가 표에 적고, 마지막에 가족 점수를 모두 더해 보기"],"이기고 지기보다 \"가족 점수 합계\"를 목표로 하면 다툼이 줄어요. 다솔·다정이는 쓰러진 병 세워 주기 담당도 함께 맡겨요.",[]],
+
+ ["go","all","","천안시립미술관","천안 동남구 성남면 종합휴양지로 185 · 무료","기획전 《눈금 없는 자(尺): 분류 이전의 것들》을 12월 20일까지 무료로 볼 수 있어요. 10월 기사 기준으로 12월 20일까지 매주 토·일 10:30~16:00에 만 12세 이하 키즈 워크숍(도슨트와 체험)을 사전 예약 없이 현장에서 운영한다고 했어요.",["화~일 10:00~18:00","월요일 휴관"],[],[],"전시 이름처럼 \"이건 어떤 무리에 넣을까?\" 하고 작품을 나만의 기준으로 나눠 보는 이야기를 해 보세요. 다연이 달력 규칙 찾기와 이어져요. 키즈 워크숍 비용은 기사에 없어서, 가기 전에 미술관(041-900-1865)에 운영 여부와 함께 확인해 주세요.",[["전시 정보","https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76326"],["키즈 워크숍 기사","https://www.ccdn.co.kr/news/articleView.html?idxno=1104995"],["이용 안내","https://www.yugacrew.com/chungnam/cheonan/museum/205_1"]],1],
+ ["go","all","","독립기념관","천안 동남구 목천읍 독립기념관로 1 · 무료","넓은 실내 전시관과 영유아 체험존·유아놀이방이 있는 곳이에요. 관람료는 무료예요.",["동절기 09:30~17:00 · 입장 마감 16:00","월요일 휴무"],[],[],"안내 페이지의 영업시간 표(18시)와 동절기 관람 시간(17시)이 서로 달라서, 12월엔 16시 입장 마감에 맞춰 일찍 가는 게 안전해요. 바깥은 춥고 넓으니 실내 전시관 위주로 동선을 짜 주세요.",[["이용 안내","https://mom-mom.net/travel/places/64dc7ed9067b0031e512ce71"]]],
+ ["go","all","","도고아트홀 12월 기획 공연","아산 도고면 아산만로 171 · 전석 5,000원","12월 5일부터 25일까지 아동·가족 대상 12월 기획 공연이 열려요. 집에서 가까운 아산 안에서 연말 공연을 볼 수 있어요.",["12.5~12.25","전석 5,000원"],[],[],"공연 안내 페이지엔 날짜별 공연 제목과 시간이 아직 올라와 있지 않아요. 토요일에 갈 생각이면 도고아트홀(041-542-5145) 예매 페이지에서 그날 공연과 관람 연령을 먼저 확인해 주세요.",[["공연 안내","https://campingfriend.co.kr/culture/409286"]]],
+
+ ["grow","all","","독감, 5주 연속 늘고 있어요","47주(11.15~21) 외래 1천 명당 41.1명","질병관리청 표본감시에서 외래 독감 의심 환자가 44주 22.8명 → 45주 28.9명 → 46주 37.0명 → 47주 41.1명으로 5주 연속 늘었어요. 병원 입원 환자는 47주에 970명으로 3주 만에 2배가 넘었어요.",["계절 건강","주간 감시"],[],[],"의심 환자는 38도 이상 열과 함께 기침이나 목 아픔이 있는 경우를 말해요. 아이가 열이 나면 무리해서 등원·등교하기보다 쉬게 하고, 걱정되면 소아청소년과에서 진료를 받아 주세요.",[["서울경제","https://www.sedaily.com/article/20119865"]]],
+ ["grow","all","","올해는 독감이 일찍 왔어요","9월 11일 유행주의보 발령","질병관리청은 9월 11일에 예년보다 이르게 독감 유행주의보를 냈어요. 당시 나이별로는 7~12세가 가장 높았고 1~6세가 그다음이었어요. 어린이집·학교에서 예방접종 권고와 예방수칙 교육을 강화한다고 했어요.",["접종","예방 수칙"],[],[],"아직 접종 전이면 예약을 서둘러 주세요. 손 씻기, 기침할 땐 팔꿈치로 가리기, 사람 많은 곳에서 마스크 쓰기를 권고했어요. 주말 나들이 가방에 손 소독제를 챙겨 주세요.",[["질병관리청","https://www.kdca.go.kr/bbs/kdca/41/312593/artclView.do"]]],
+ ["grow","all","","겨울 당근은 왜 더 맛있을까?","도전 재료 이야기 거리","추운 겨울에는 잎으로 가야 할 영양분이 뿌리로 몰려 맛이 더 든다고 해요. 제주 당근은 보통 12월부터 이듬해 3월까지 거두고, 1~2월에 가장 많이 나와요.",["계절","제철"],[],[],"\"당근이 추위를 이기려고 뿌리에 맛을 모았대\" 하고 이야기해 주면 첫 한 입이 덜 무서워요. 볶음밥이나 계란찜처럼 잘게 썰어 넣으면 잘 먹고, 어설프게 익히면 식감이 물러지고 단맛이 달아난대요.",[["구좌 당근 이야기","https://www.kyeongin.com/article/1535221"],["제주 당근 출하","https://www.jibs.co.kr/news/articles/articlesDetail/35453"]]]
+];
+let tab="play",who="all";
+try{const s=JSON.parse(localStorage.getItem("dadada")||"{}");if(s.tab)tab=s.tab;if(s.who)who=s.who}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pass=r=>who==="all"?true:who==="together"?r[1]==="all":(r[1]===who||r[1]==="all");
+function render(){
+  $("tabs").innerHTML=TABS.map(t=>`<button class="tab" role="tab" aria-selected="${t.id===tab}" data-tab="${t.id}">${t.name}<small>${t.sub} · ${D.filter(r=>r[0]===t.id&&pass(r)).length}</small></button>`).join("");
+  $("seg").innerHTML=[["all","✨ 전체"],["k4","👭 다솔·다정"],["k9","🎒 다연"],["together","💛 셋이"]].map(([k,l])=>`<button aria-pressed="${k===who}" data-who="${k}">${l}</button>`).join("");
+  const rows=D.filter(r=>r[0]===tab&&pass(r)).sort((a,b)=>(b[11]||0)-(a[11]||0));
+  const T=TABS.find(t=>t.id===tab);
+  $("lead").innerHTML=`<b>${T.name} · ${rows.length}개</b>${LEAD[tab]}`;
+  $("grid").innerHTML=rows.map(r=>`<article class="card${r[11]?" hot":""}">
+    ${r[12]?`<a class="thumb" href="https://www.youtube.com/watch?v=${esc(r[12])}" target="_blank" rel="noopener" aria-label="${esc(r[3])} 유튜브에서 보기"><img src="https://i.ytimg.com/vi/${esc(r[12])}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>`:""}
+    <div class="top">${r[11]?'<span class="star">이번 주 픽</span>':""}<span class="who ${r[1]}">${WHO[r[1]]}</span>${r[2]?`<span class="kind">${KIND[r[2]]}</span>`:""}${r[6].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <h3>${esc(r[3])}</h3><div class="by">${esc(r[4])}</div>${r[13]?`<div class="ch">📺 ${esc(r[13])}</div>`:""}<p>${esc(r[5])}</p>
+    ${r[7].length?`<div class="mats">${r[7].map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}
+    ${r[8].length?`<ol class="steps">${r[8].map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}
+    ${r[9]?`<div class="tip"><b>💡 ${r[0]==="video"?"보고 나서":"엄마 팁"}</b> ${esc(r[9])}</div>`:""}
+    ${r[10].length?`<div class="links">${r[10].map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:""}
+  </article>`).join("")||`<p class="note">이번 주엔 이 조합의 내용이 없어요.</p>`;
+  try{localStorage.setItem("dadada",JSON.stringify({tab,who}))}catch(e){}
+}
+$("srclist").innerHTML=SRC.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab],[data-who]");if(!b)return;
+  if(b.dataset.tab)tab=b.dataset.tab;else who=b.dataset.who;render();
+  if(b.dataset.tab)$("lead").scrollIntoView({block:"nearest"});});
+render();
+</script>
+
+</body>
+</html>
