@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 3주차 다다다</title>
+<!-- 발송 2026-12-13 VOL.09 -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: 크레용 띠 표지 → 세 아이 요약 → 한눈에 보는 이번 주(요일표) → 도전 재료 → 고정 탭(놀이·영상·체험·건강) + 아이별 토글 → 둥근 카드 → 장보기 목록 → 달력 → 출처 */
+:root{
+  color-scheme:only light;
+  --bg:#fff8f1; --paper:#ffffff; --fg:#3a3040; --muted:#857a88; --line:#f1e4dc;
+  --coral:#ff7f6e; --coral-soft:#ffe6e1; --sky:#4fa3e8; --sky-soft:#e1f0fd; --leaf:#3fb37f; --leaf-soft:#dff6ea; --sun:#ffbf3c; --sun-soft:#fff3d4; --grape:#a98bff; --grape-soft:#efe9ff;
+  --display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --body:"Gowun Dodum",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --r:24px; --shadow:0 4px 14px rgba(255,127,110,.12);
+}
+*{box-sizing:border-box}
+body{background:var(--bg) radial-gradient(circle,#ffd9cf 1.4px,transparent 1.6px) 0 0/22px 22px;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:8px}
+
+/* 표지 */
+.cover{background:linear-gradient(160deg,#fff 0%,#fff1ec 60%,#fff6dc 100%);border-radius:30px;padding:30px 22px 24px;position:relative;overflow:hidden;border:2px solid #ffd6cc;box-shadow:var(--shadow)}
+.floaty{position:absolute;font-size:26px;opacity:.9;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.floaty{animation:bob 3.2s ease-in-out infinite}.floaty:nth-of-type(2n){animation-delay:-1.4s}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
+  background:linear-gradient(90deg,var(--coral) 0 20%,var(--sun) 20% 40%,var(--leaf) 40% 60%,var(--sky) 60% 80%,var(--grape) 80% 100%)}
+.issue{padding-right:90px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12px;background:var(--coral-soft);color:var(--fg)}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,10vw,58px);line-height:1;margin:12px 0 6px;letter-spacing:-.01em}
+.cover h1 span{color:var(--coral)}
+.cover p{margin:0;color:var(--muted);max-width:46ch;position:relative;z-index:1;padding-right:64px}
+.deco{position:absolute;right:-8px;bottom:-16px;width:104px;height:104px;pointer-events:none;opacity:.95}
+@media (min-width:560px){.cover p{padding-right:0}.deco{width:128px;height:128px}}
+
+h2{font-family:var(--display);font-weight:400;font-size:23px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .e{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow);font-size:18px}
+.cap{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* 세 아이 */
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.kid{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;min-width:0}
+.kid .dot{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1}
+.kid b{font-family:var(--display);font-weight:400;font-size:17px;display:block;line-height:1.3}
+.kid small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.kid p{margin:2px 0 0;font-size:14px}
+
+/* 요일표 */
+.plan ul{margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plan li{list-style:none;display:grid;grid-template-columns:62px 1fr;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:9px 14px;align-items:baseline}
+.plan li{box-shadow:var(--shadow)}
+.plan li.we{background:var(--sun-soft)}
+.plan .d{font-family:var(--display);font-size:16px;color:var(--coral);white-space:nowrap}
+.plan .d small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
+.plan .t{font-size:14px;min-width:0}
+.plan .t i{font-style:normal;font-size:11px;border-radius:999px;padding:0 7px;margin-right:4px;white-space:nowrap}
+.i4{background:var(--coral-soft)} .i9{background:var(--sky-soft)} .iall{background:var(--leaf-soft)}
+
+/* 탭 */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;flex-direction:column;gap:8px}
+.tabrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{all:unset;cursor:pointer;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 2px;font-family:var(--display);font-size:15px;line-height:1.2;min-width:0}
+.tab small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 0 #e5604f}
+.tab[aria-selected="true"] small{color:var(--paper);opacity:.9}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.seg button[aria-pressed="true"]{background:var(--grape);border-color:var(--grape);color:#fff}
+
+.lead{background:var(--grape-soft);border-radius:var(--r);padding:14px 16px;font-size:14px}
+.lead b{font-family:var(--display);font-weight:400;font-size:18px;display:block}
+
+/* 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.who{font-size:11px;border-radius:999px;padding:1px 9px}
+.who.k4{background:var(--coral-soft)} .who.k9{background:var(--sky-soft)} .who.all{background:var(--leaf-soft)}
+.kind{font-size:11px;border-radius:999px;padding:1px 9px;background:var(--sun-soft)}
+.tag{font-size:11px;border-radius:999px;padding:1px 9px;border:1px dashed var(--line);color:var(--muted)}
+.card h3{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.card .by{font-size:13px;color:var(--muted);margin-top:-4px}
+.card p{margin:0;font-size:14px}
+.mats{display:flex;flex-wrap:wrap;gap:5px}
+.mats span{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 8px}
+.steps{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.tip{font-size:13px;background:var(--bg);border-radius:12px;padding:8px 10px}
+.tip b{font-weight:400;color:var(--coral)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.links a{font-size:13px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--coral)}
+.hot{border:2px solid var(--coral)}
+.hot .star{font-size:11px;color:#fff;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:999px;padding:1px 9px}
+
+/* 장보기 */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.shop div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.shop b{font-family:var(--display);font-weight:400;font-size:17px;display:block;margin-bottom:4px}
+.shop ul{margin:0;padding-left:18px;font-size:14px}
+
+/* 달력 */
+.cal ul{margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cal li{list-style:none;display:grid;grid-template-columns:84px 1fr;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.cal .d{font-family:var(--display);color:var(--coral);font-variant-numeric:tabular-nums}
+.cal a{color:var(--sky)}
+
+.sources{font-size:13px;color:var(--muted)}
+.sources ul{padding-left:18px;margin:6px 0 0;display:flex;flex-direction:column;gap:3px}
+.sources a{color:var(--sky)}
+.note{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+.dare .dcard{background:var(--sun-soft);border:2px solid var(--sun);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.dhead{display:flex;gap:12px;align-items:center}.demo{font-size:34px;line-height:1}
+.dhead small{display:block;color:var(--muted);font-size:12px}.dhead b{font-family:var(--display);font-weight:400;font-size:26px}
+.dare p{margin:0;font-size:14px}.dare h3{font-family:var(--display);font-weight:400;font-size:19px;margin:4px 0 0}.dare h3 span{font-family:var(--body);font-size:12px;color:var(--muted)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}.ladder span{font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.thumb{display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--sun-soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"▶";position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(255,127,110,.92);color:#fff;display:grid;place-items:center;font-size:18px;padding-left:3px;box-sizing:border-box}
+.card .ch{font-size:12px;color:var(--muted)}
+/* 폰 브라우저 강제 다크모드에서도 밝게 */
+html,body{color-scheme:only light;forced-color-adjust:none;}
+</style>
+<body>
+
+
+<div class="wrap">
+<header class="cover">
+  <div class="issue"><span class="pill">VOL.09</span><span>2026년 12월 14일(월) – 12월 20일(일)</span></div>
+  <span class="floaty" style="right:20px;top:30px">⭐</span><span class="floaty" style="right:58px;top:72px">🎄</span><span class="floaty" style="right:16px;top:104px">🔭</span>
+  <h1>12월 3주차<br><span>다다다</span>❤️</h1>
+  <p>밤이 가장 긴 동지를 한 주 앞둔 주예요. 투명컵 스노우볼과 찢어 붙이는 리스, 다연이의 종이컵 별자리 프로젝터와 그림자 실험, 바삭하게 구워 보는 도전 재료 우엉, 7주째 늘고 있는 독감 소식, 천안홍대용과학관과 온양민속박물관 나들이를 한 장에 모았어요.</p>
+  <svg class="deco" viewBox="0 0 128 128" aria-hidden="true">
+    <path d="M28 108 L92 30" stroke="#8a5a36" stroke-width="12" stroke-linecap="round"/>
+    <path d="M34 98 l6 2 M48 82 l6 2 M62 64 l6 2 M76 48 l6 2" stroke="#5e3b20" stroke-width="3" stroke-linecap="round"/>
+    <path d="M92 30 Q100 18 98 8" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M100 66 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 Z" fill="var(--sun)" stroke="#e5a21f" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="30" cy="40" r="4" fill="var(--sun)"/><circle cx="48" cy="22" r="3" fill="var(--sky)"/>
+  </svg>
+</header>
+
+<section aria-label="이번 주 세 아이">
+  <h2><span class="e">👧</span>이번 주 세 아이</h2>
+  <div class="kids">
+    <div class="kid"><span class="dot" style="background:var(--coral-soft)">👭</span><div><small>다솔·다정 · 2022년생 쌍둥이 · 만4세반</small><b>눈 내리는 컵 만들고 리스 찢어 붙이는 주</b><p>월요일엔 투명 컵을 뒤집어 각자 스노우볼을, 화요일엔 색종이를 손으로 찢어 초록 리스를 꾸며요. 금요일엔 이불 속 김밥 재료가 되어 데굴데굴 말려요.</p></div></div>
+    <div class="kid"><span class="dot" style="background:var(--sky-soft)">🎒</span><div><small>다연 · 2017년생 · 초등 3학년</small><b>빛과 그림자, 별을 따라가는 주</b><p>월요일엔 손전등 높이에 따라 그림자 길이를 재고, 화요일엔 종이컵에 구멍을 뚫어 천장에 별자리를 띄워요. 수요일엔 1만 원으로 가족 선물 예산을 짜요.</p></div></div>
+    <div class="kid"><span class="dot" style="background:var(--leaf-soft)">💛</span><div><small>이번 주 함께하는 것</small><b>목요일 우엉 리본칩</b><p>다연이는 필러로 우엉 리본 깎기, 다솔·다정이는 물기 닦고 기름 버무리기 담당이에요. 토요일 밤엔 다연이가 거실 별자리 극장을 열어 동생들에게 별 이야기를 들려줘요.</p></div></div>
+  </div>
+</section>
+
+<section class="plan" aria-label="한눈에 보는 이번 주">
+  <h2><span class="e">🗓️</span>한눈에 보는 이번 주</h2>
+  <ul>
+    <li><span class="d">월<small>12.14</small></span><span class="t"><i class="i4">👭 다솔·다정</i>투명컵 스노우볼 <i class="i9">🎒 다연</i>손전등 그림자 길이 재기</span></li>
+    <li><span class="d">화<small>12.15</small></span><span class="t"><i class="i4">👭 다솔·다정</i>찢어 붙이는 초록 리스 <i class="i9">🎒 다연</i>종이컵 별자리 프로젝터</span></li>
+    <li><span class="d">수<small>12.16</small></span><span class="t"><i class="i9">🎒 다연</i>1만 원 가족 선물 예산 짜기 <i class="iall">🛒</i>우엉 사 오기 · 오후부터 비</span></li>
+    <li><span class="d">목<small>12.17</small></span><span class="t"><i class="iall">💛 셋이</i>🥢 도전 재료 우엉 리본칩 · 오전까지 비</span></li>
+    <li><span class="d">금<small>12.18</small></span><span class="t"><i class="i4">👭 다솔·다정</i>이불 김밥말이 · 아침 영하권, 장갑 챙기기</span></li>
+    <li class="we"><span class="d">토<small>12.19</small></span><span class="t"><i class="iall">💛 셋이</i>천안홍대용과학관 천체투영관 · 밤엔 거실 별자리 극장</span></li>
+    <li class="we"><span class="d">일<small>12.20</small></span><span class="t"><i class="iall">💛 셋이</i>온양민속박물관 · 페트병 투호 대결</span></li>
+  </ul>
+  <p class="cap">평일은 저녁 20분 안쪽 놀이로, 나들이는 주말로 몰았어요. 수요일 오후부터 목요일 오전까지 비가 와서 목요일은 실내 요리 날로 잡았고, 화요일에 만든 별자리 프로젝터가 토요일 과학관 다녀온 밤의 별자리 극장으로 이어져요.</p>
+</section>
+
+<section class="dare" aria-label="이번 주 도전 재료">
+  <h2><span class="e">🥄</span>이번 주 도전 재료</h2>
+  <div class="dcard">
+    <div class="dhead"><span class="demo">🥢</span><div><small>겨울 뿌리채소 · 농식품정보누리 1월 제철 안내에 실린 재료예요</small><b>우엉</b></div></div>
+    <p>달콤한 고구마 다음은 같은 뿌리채소지만 덜 달고 향이 진한 우엉이에요. 김밥 속 갈색 막대로 이미 본 적이 있을 수도 있어요. 이번 주는 길쭉하고 흙 묻은 낯선 뿌리를 얇은 리본으로 바꿔, 과자처럼 바삭하게 구워 보는 게 목표예요. 목표는 "다 먹기"가 아니라 "내가 펼친 리본칩 한 개"예요.</p>
+    <h3>🎀 우엉 리본칩 <span>손질 5분 + 만들기 15분</span></h3>
+    <div class="mats"><span>가는 우엉 1대</span><span>식용유 1~2숟가락</span><span>소금 한 꼬집</span><span>필러</span><span>물 담은 볼</span><span>키친타월</span><span>에어프라이어 또는 오븐</span><span>접시 3개 · 이름표</span></div>
+    <ol class="steps"><li>엄마: 흐르는 물에 솔로 흙을 씻고, 칼등으로 거친 겉만 얇게 긁어낸 뒤 손에 쥐기 좋은 길이로 토막 내기</li><li>다연: 도마 위에 우엉을 눕혀 필러로 얇고 긴 리본처럼 깎아 물 볼에 바로 담그기 (5분 안팎이면 충분해요)</li><li>다솔·다정: 건진 리본을 키친타월로 톡톡 눌러 물기를 닦고, 각자 볼에 기름 한 숟가락을 넣어 손으로 버무린 뒤 바스켓에 겹치지 않게 펼치기</li><li>엄마: 낮은 온도로 몇 분씩 나눠 열어 보며 바삭해질 때까지 굽고 소금 한 꼬집. 셋이 각자 이름표 접시에 담아 "누구 리본이 제일 길까" 재 보기</li></ol>
+    <div class="tip"><b>편식 팁</b> 굽기 전에 흙 묻은 우엉, 깎은 리본, 구운 칩을 나란히 놓고 "같은 우엉일까?" 하고 비교해 보게 해요. 리본은 공기 중에 두면 금세 갈색으로 변하는데, 물에 담그면 덜 변하는 걸 직접 보면 실험처럼 재밌어요. 다솔·다정이에겐 "칩 끝만 살짝 깨물어 볼까?"처럼 작은 단계를 권해 주세요. 안 먹어도 "리본을 하나도 안 겹치게 잘 펼쳤네!", "필러질 끝까지 했네!" 하고 칭찬해 주세요.</div>
+    <div class="ladder"><span>👀 흙 묻은 뿌리 보기</span><span>✋ 리본 만지기</span><span>👃 구수한 냄새</span><span>👅 핥아보기</span><span>😋 한 입</span></div>
+    <p class="cap">우엉은 단단하고 곧게 뻗은 것, 표면이 매끈하고 잔뿌리가 적은 것을 고르래요. 지름 2cm 이하가 좋고 더 굵으면 질길 수 있어요. 껍질에 향과 영양이 있어 깊게 벗기지 않고, 식초물에 오래 담그면 풍미가 빠져요. 흙 묻은 채로 신문지에 싸 서늘한 곳에 두고, 씻은 건 마르지 않게 싸서 냉장 보관해요. 에어프라이어는 기기마다 달라 처음엔 자주 열어 보며 타지 않게 봐 주세요.</p>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="섹션">
+  <div class="tabrow" role="tablist" id="tabs"></div>
+  <div class="seg" id="seg"></div>
+</nav>
+
+<div class="lead" id="lead"></div>
+<div class="grid" id="grid"></div>
+
+<section aria-label="이번 주 장보기">
+  <h2><span class="e">🧺</span>이번 주 장보기</h2>
+  <div class="shop">
+    <div><b>🛒 마트</b><ul><li>가는 우엉 1~2대 (지름 2cm 이하, 곧고 매끈한 것)</li><li>식용유 · 소금 (집에 있으면 패스)</li><li>마트 전단지 한 장 (선물 예산 짜기)</li><li>빈 페트병 2~3개 모아 두기 (투호)</li></ul></div>
+    <div><b>✏️ 문구</b><ul><li>투명 플라스틱 컵 2개, 솜, 반짝이 (선택), 두꺼운 종이, 셀로판테이프 (스노우볼)</li><li>종이접시 2장, 초록·빨강 색종이, 풀 (리스)</li><li>종이컵 3~4개, 압정 (엄마), 휴대폰 손전등 (별자리 프로젝터)</li><li>작은 인형이나 블록, 자 (그림자 실험), 신문지 몇 장 (투호 막대)</li></ul></div>
+    <div><b>🧣 겨울 준비</b><ul><li>금요일부터 아침 영하권: 장갑·목도리·모자</li><li>비누 손 씻기 30초 (노로바이러스엔 손 소독제만으론 부족)</li><li>독감 접종 아직이면 예약</li><li>홍대용과학관·온양민속박물관은 월요일 휴관</li><li>홍대용과학관 천안·아산시민 할인: 신분증 챙기기</li></ul></div>
+  </div>
+</section>
+
+<section class="cal" aria-label="이번 주 달력">
+  <h2><span class="e">📌</span>이번 주 달력</h2>
+  <ul>
+    <li><span class="d">12.11 발표</span><span>독감 49주(11.29~12.5) 7주 연속 증가, 입원 1,738명으로 2020년 1월 이후 최다. 외래 1천 명당 7~12세 125.9명 <a href="https://seoul.co.kr/news/society/2026/12/11/20261211500125" target="_blank" rel="noopener">서울신문</a></span></li>
+    <li><span class="d">12.4 발표</span><span>노로바이러스 48주 176명, 지난해보다 38.6%↑, 0~6세가 40.9% <a href="https://newsis.com/view/NISX20261204_0003895498" target="_blank" rel="noopener">뉴시스</a></span></li>
+    <li><span class="d">12.16~17</span><span>수요일 오후부터 전국에 비, 목요일 오전까지 이어져요 (12.12 보도) <a href="https://wowtv.co.kr/NewsCenter/News/Read?articleId=A202612120043" target="_blank" rel="noopener">한국경제TV</a></span></li>
+    <li><span class="d">12.18 (금)</span><span>비 그친 뒤 기온이 뚝, 전국 대부분 아침 영하권 <a href="https://wowtv.co.kr/NewsCenter/News/Read?articleId=A202612120043" target="_blank" rel="noopener">한국경제TV</a></span></li>
+    <li><span class="d">미리 보기</span><span>12.22(화) 동지, 올해는 중동지라 팥죽이나 팥떡 <a href="https://www.wikitree.co.kr/articles/1181194" target="_blank" rel="noopener">위키트리</a> · 12.25~27 천안어린이꿈누리터 크리스마스 '오프니의 캔디샵 대소동!' (공연·일부 체험 사전예매) <a href="https://www.newskorea.ne.kr/news/articleView.html?idxno=22208" target="_blank" rel="noopener">뉴스코리아</a></span></li>
+    <li><span class="d">겨울방학</span><span>전국 초등 표본 방학식은 1월 4~8일이 가장 많고, 충청 표본 가운데값은 1월 6일이에요. 다연이 학교 날짜는 학사일정으로 확인해 주세요 <a href="https://www.yugacrew.com/crewletter/elementary-winter-break-2026-dates" target="_blank" rel="noopener">육아크루</a></span></li>
+  </ul>
+</section>
+
+<section class="sources" aria-label="출처">
+  <h2><span class="e">🔗</span>이번 호를 만든 자료</h2>
+  <ul id="srclist"></ul>
+  <p class="note">놀이는 집에 있는 재료로 Claude가 짠 거예요. 요금·운영 시간은 출처 기준이라 바뀔 수 있으니 출발 전에 한 번 더 확인해 주세요. 발달·건강 내용은 일반적인 기준이라 아이마다 다를 수 있어요. 걱정되는 점은 소아청소년과와 상담해 주세요. 반과 학년은 출생연도로 계산하고 매년 3월에 자동으로 올라가요.</p>
+</section>
+</div>
+
+<script>
+const SRC=[
+ ["독감 7주 연속 증가, 입원환자 6년 만에 최다 (서울신문·질병관리청, 2026.12.11)","https://seoul.co.kr/news/society/2026/12/11/20261211500125"],
+ ["노로바이러스 환자 작년보다 38.6%↑, 10명 중 4명 영유아 (뉴시스·질병관리청, 2026.12.4)","https://newsis.com/view/NISX20261204_0003895498"],
+ ["일요일 흐리고 곳곳 비·눈, 다음 주에도 또 비 소식 (한국경제TV, 2026.12.12)","https://wowtv.co.kr/NewsCenter/News/Read?articleId=A202612120043"],
+ ["2026년 동지 날짜와 애동지·중동지·노동지 (위키트리, 2026.12.8)","https://www.wikitree.co.kr/articles/1181194"],
+ ["겨울 밑반찬 제철 재료 (육아크루, 2026.12.10)","https://www.yugacrew.com/crewletter/winter-side-dishes-season-ingredients"],
+ ["우엉 손질·갈변·보관 (위키트리, 2026.11.22)","https://www.wikitree.co.kr/articles/1176701"],
+ ["연근·우엉 고르는 법과 보관법 (육아크루, 2026.10.18)","https://www.yugacrew.com/crewletter/lotus-root-storage-burdock"],
+ ["제철 뿌리채소 6 (GQ코리아, 2026.1.10)","https://www.gqkorea.co.kr/?p=354322"],
+ ["천안홍대용과학관 이용 안내","https://www.ktriptips.com/kor/culture/2718735"],
+ ["온양민속박물관 이용 안내 (한국관광 정보)","https://www.ktriptips.com/kor/culture/130063"],
+ ["온양민속박물관 이용 안내 (육아크루, 2026.9.1 기준)","https://www.yugacrew.com/chungnam/asan/museum/206_12"],
+ ["천안어린이꿈누리터 크리스마스 '오프니의 캔디샵 대소동!' (뉴스코리아, 2026.12.4)","https://www.newskorea.ne.kr/news/articleView.html?idxno=22208"],
+ ["2026학년도 초등 겨울방학 날짜 (육아크루)","https://www.yugacrew.com/crewletter/elementary-winter-break-2026-dates"]
+];
+const TABS=[{id:"play",name:"🎨 놀이",sub:"만들기·실험"},{id:"video",name:"📺 영상",sub:"유튜브"},{id:"go",name:"🚗 체험",sub:"나들이"},{id:"grow",name:"🌱 건강",sub:"챙길 것"}];
+const WHO={k4:"👭 다솔·다정",k9:"🎒 다연",all:"💛 셋이 함께"};
+const KIND={make:"✂️ 만들기",cook:"🍳 요리",sci:"🔬 수학·실험",move:"🏃 몸놀이",know:"🔍 지식",story:"📖 이야기",how:"✂️ 만들기 영상"};
+const LEAD={
+ play:"다음 주 화요일이 밤이 가장 긴 동지라, 이번 주는 빛·그림자·별을 따라가요. 다솔·다정이는 스노우볼과 리스, 이불 김밥말이를, 다연이는 그림자 실험과 별자리 프로젝터, 선물 예산 짜기를 해요. 다솔·다정이 놀이는 재료를 두 세트 준비하면 다툼이 줄어요.",
+ video:"이번 주도 영상을 쉬어 가요. 영상마다 유튜브 공식 확인(oembed)으로 제목·채널을 확인한 것만 싣는데, 이번에도 그 확인 창구가 열리지 않아 확인 안 된 링크는 넣지 않았어요. 확인되는 대로 다시 골라 올게요.",
+ go:"독감이 7주째 늘고 있어 이번 주말도 실내 위주로 골랐어요. 토요일엔 천안홍대용과학관 천체투영관에서 겨울 별을 보고, 일요일엔 아산 시내 온양민속박물관에서 옛 놀이를 만나요. 두 곳 모두 월요일엔 쉬어요.",
+ grow:"독감 입원 환자가 6년 만에 가장 많고, 노로바이러스 환자 열 명 중 네 명이 0~6세예요. 금요일부터는 아침 기온이 영하로 떨어져요. 외출 뒤엔 비누로 30초 손 씻기를 챙겨 주세요."
+};
+// [탭, 대상, 종류, 제목, 부제, 설명, 태그[], 준비물[], 순서[], 팁, 링크[[라벨,URL]], 픽, 유튜브ID, 채널]
+const D=[
+ ["play","k4","make","투명컵 스노우볼","월요일 · 뒤집으면 눈 내리는 컵","두꺼운 종이에 그린 눈사람이나 집을 세우고 솜 눈을 깔아 투명 컵을 덮으면, 각자 들고 다닐 수 있는 겨울 스노우볼이 돼요.",["평일 저녁 20분","쉬움"],["투명 플라스틱 컵 2개","두꺼운 종이","솜","반짝이 (선택)","색연필","셀로판테이프","이름표"],["엄마가 두꺼운 종이에 컵 입구보다 조금 큰 동그라미를 두 장 그려 오려 주기","다솔·다정이가 작은 종이에 눈사람이나 집을 그려 오리고, 동그라미 가운데에 테이프로 세우기","솜을 조금씩 떼어 바닥에 눈처럼 깔고 반짝이를 뿌린 뒤, 컵을 뒤집어 덮고 엄마가 테이프로 둘레를 붙이기"],"컵에 이름을 써서 창가에 나란히 두면 금요일 추위 때 \"밖에도 이렇게 눈이 올까?\" 이야기 거리가 돼요. 반짝이는 흩어지기 쉬우니 쟁반 위에서 해요.",[]],
+ ["play","k4","make","찢어 붙이는 초록 리스","화요일 · 가위 없이 손끝으로","종이접시 가운데를 뚫어 고리를 만들고, 초록 색종이를 손으로 쭉쭉 찢어 붙여 크리스마스 리스를 꾸며요. 빨간 열매는 동그랗게 구겨 붙여요.",["평일 저녁 20분","쉬움"],["종이접시 2장","초록·빨강 색종이","풀","리본 끈","이름표"],["엄마가 종이접시 가운데를 동그랗게 오려 고리 두 개 만들기","다솔·다정이가 초록 색종이를 작게 찢어 고리 위에 빈틈없이 붙이기","빨강 색종이를 콩알만 하게 구겨 열매로 붙이고, 리본 끈을 달아 각자 방문에 걸기"],"찢기는 두 손을 반대로 당기는 연습이라 손끝 힘에 좋아요. \"초록은 몇 장, 빨강은 몇 개 붙였어?\" 세어 보면 숫자 놀이도 돼요.",[]],
+ ["play","k4","move","이불 김밥말이","금요일 · 단무지, 우엉, 돌돌돌","이불을 김 삼아 아이를 눕히고 \"단무지! 우엉!\" 하며 재료를 올리는 척한 뒤 돌돌 말아 김밥을 만들고, 데굴데굴 굴려 풀어요.",["평일 저녁 15분","준비물 간단"],["얇은 이불 1장","쿠션 2~3개"],["이불을 바닥에 펴고 한 명이 이불 끝에 눕기 (얼굴은 늘 이불 밖으로)","다른 한 명이 \"밥 올리고, 단무지, 우엉!\" 하며 쿠션을 올리거나 등을 톡톡 두드려 주기","엄마가 천천히 돌돌 말았다가 \"김밥 썰어요!\" 하면 데굴데굴 굴러 나오기, 역할 바꾸기"],"목요일에 만진 우엉이 김밥 재료로 다시 나오면 \"아, 그 우엉!\" 하고 반가워해요. 얼굴과 목은 절대 이불 안에 넣지 않고, 아이가 \"그만\" 하면 바로 풀어 주세요.",[]],
+ ["play","k9","sci","손전등 그림자 길이 재기","월요일 · 동지엔 왜 그림자가 길까?","작은 인형 옆에 손전등을 높게, 낮게 비추며 그림자 길이를 자로 재요. 해가 낮게 뜨는 겨울에 그림자가 길어지는 이유를 집에서 확인해요.",["평일 저녁 20분","보통"],["작은 인형이나 블록","휴대폰 손전등","자","기록 종이"],["불을 끄고 책상 위에 인형을 세운 뒤, 손전등을 인형 바로 위(높은 해)에서 비추고 그림자 길이 재기","손전등을 점점 비스듬하게 낮추며(낮은 해) 세 번 더 재고 표에 적기","\"해가 낮을수록 그림자는?\" 결론을 한 줄로 쓰고, 주말 낮에 베란다에서 진짜 그림자도 재 보기"],"다음 주 화요일 동지는 해가 가장 낮게 떠서 낮이 가장 짧은 날이에요. 다솔·다정이에게 손전등을 맡기면 \"해님\" 역할로 함께할 수 있어요.",[]],
+ ["play","k9","make","종이컵 별자리 프로젝터","화요일 · 천장에 뜨는 겨울 별","종이컵 바닥에 별자리 점을 찍고 압정으로 구멍을 뚫은 뒤, 휴대폰 손전등 위에 올리고 불을 끄면 천장에 별자리가 떠요.",["평일 저녁 20분","보통"],["종이컵 3~4개","압정 (엄마와 함께)","네임펜","휴대폰 손전등"],["별자리 그림을 보고 종이컵 바닥에 별 위치를 네임펜 점으로 옮겨 그리기 (오리온자리처럼 별이 크고 뚜렷한 것부터)","엄마와 함께 압정으로 점마다 구멍 뚫기. 밝은 별은 구멍을 조금 크게","불을 끄고 손전등 위에 컵을 엎어 천장에 비추고, 컵마다 별자리 이름 붙이기"],"좌우가 뒤집혀 보이면 왜 그런지 같이 생각해 봐요. 컵을 토요일 밤 별자리 극장까지 잘 모아 두세요.",[]],
+ ["play","k9","sci","1만 원 가족 선물 예산 짜기","수요일 · 전단지로 하는 덧셈","마트 전단지를 보며 1만 원 안에서 엄마·아빠·동생들 선물을 골라요. 더하고 빼며 예산에 딱 맞추는 게 미션이에요.",["평일 저녁 20분","보통"],["마트 전단지","가위","풀","계산 종이"],["전단지에서 받을 사람마다 어울리는 물건을 2~3개씩 오려 내기","가격을 더해 1만 원이 넘으면 하나를 바꾸고, 남은 돈이 얼마인지 빼기로 적기","최종 선물 목록을 종이에 붙이고 \"합계\"와 \"남은 돈\"을 크게 써 두기"],"정답 대신 \"왜 이걸 골랐어?\"를 물어 주세요. 실제로 하나쯤 골라 크리스마스에 함께 사러 가면 계획이 진짜가 돼요.",[]],
+ ["play","all","story","거실 별자리 극장","토요일 밤 · 다연이가 여는 별 이야기","과학관에서 보고 온 별을 떠올리며, 다연이가 종이컵 프로젝터로 천장에 별자리를 띄우고 동생들에게 별 이야기를 들려줘요.",["주말 20분","준비물 간단"],["종이컵 별자리 프로젝터","휴대폰 손전등","이불·쿠션","입장권 쪽지 (선택)"],["다연이가 입장권 쪽지를 만들어 다솔·다정이에게 나눠 주고, 거실에 이불을 깔아 극장 만들기","불을 끄고 별자리를 하나씩 띄우며 \"이건 오리온, 사냥꾼이야\"처럼 과학관에서 들은 이야기 들려주기","다솔·다정이는 별자리에 자기만의 이름을 붙이고, 마지막엔 셋이 함께 지은 별 이야기 하나 만들기"],"다연이에겐 \"해설사\"라는 뿌듯한 역할이 돼요. 다솔·다정이가 지은 엉뚱한 별자리 이름을 종이에 적어 두면 좋은 추억이 돼요.",[],1],
+ ["play","all","move","페트병 투호 대결","일요일 · 박물관에서 본 옛 놀이","빈 페트병을 항아리 삼아 신문지 막대를 던져 넣는 집 안 투호 놀이예요. 박물관에서 본 옛 놀이를 집에서 이어 해요.",["주말 15분","준비물 간단"],["빈 페트병 2~3개","신문지","테이프","물 조금 (병 무게)"],["신문지를 길게 돌돌 말아 테이프로 감아 막대 10개 만들기","페트병에 물을 조금 넣어 쓰러지지 않게 세우고, 다솔·다정이는 가까운 선, 다연이는 먼 선에서 던지기","한 사람당 5개씩 던져 들어간 개수를 세고, 다연이가 점수표에 적기"],"나이에 따라 던지는 거리를 다르게 하면 셋이 공평하게 겨룰 수 있어요. 병 입구가 좁으면 입구를 잘라 넓혀 주세요.",[]],
+
+ ["go","all","","천안홍대용과학관","천안 동남구 수신면 장산서길 113 · 미취학 무료","지름 15m 천체투영관과 800mm 반사망원경이 있는 천문과학관이에요. 전시관 관람료는 초등학생 1,500원, 어른 3,000원이고 천안·아산시민은 신분증을 보여 주면 50% 할인돼요. 천체투영관은 따로 초등학생 1,000원이에요.",["10:00~18:00 (입장 마감 17:00)","월요일 휴관","주차 무료"],[],[],"화요일에 만든 별자리 프로젝터를 떠올리며 천체투영관을 보면 다연이가 더 집중해요. 야간 천체관측 프로그램은 천안시 통합예약시스템에서 미리 예약해야 하고, 흐리면 운영하지 않아요. 투영관 어른 요금은 안내마다 달라서 041-564-0113으로 확인해 주세요.",[["이용 안내","https://www.ktriptips.com/kor/culture/2718735"]],1],
+ ["go","all","","온양민속박물관","아산 충무로 123 · 아산시민 할인","아산 시내에 있는 민속박물관으로, 전통 민속 놀이 기구를 직접 해 볼 수 있고 야외전시장도 있어요. 만화 캐릭터와 엮은 민속 이야기 전시도 있대요.",["10:00~17:30 (매표 16:30까지)","월요일 휴관"],[],[],"관람료는 안내마다 금액이 달라 적지 않았어요. 아산시민 할인이 있으니 신분증을 챙기고, 041-542-6001로 요금과 체험 운영을 먼저 확인해 주세요. 야외전시장은 금요일부터 추워지니 따뜻하게 입혀 주세요.",[["이용 안내","https://www.ktriptips.com/kor/culture/130063"],["육아크루 안내","https://www.yugacrew.com/chungnam/asan/museum/206_12"]]],
+
+ ["grow","all","","독감, 7주째 늘고 있어요","49주(11.29~12.5) 입원 1,738명","외래 의심 환자가 1천 명당 54.1명으로 7주 연속 늘었고, 7~12세가 125.9명으로 가장 높아요. 입원 환자는 1,738명으로 2020년 1월 이후 가장 많아요. 생후 6개월~14세 접종률은 65.6%예요.",["계절 건강","접종"],[],[],"다연이 나이대가 가장 높아요. 접종 뒤에도 A형에 두 번 걸린 사례가 있대요. 아직 접종 전이면 서둘러 주시고, 열과 기침·목 아픔이 함께 나면 쉬게 하고 걱정되면 소아청소년과에서 진료를 받아 주세요.",[["서울신문","https://seoul.co.kr/news/society/2026/12/11/20261211500125"]]],
+ ["grow","all","","노로바이러스, 10명 중 4명이 0~6세","48주(11.22~28) 176명","노로바이러스 환자가 지난해 같은 주보다 38.6% 많고, 0~6세 비율이 40.9%로 5주째 오르고 있어요. 영유아 시설에선 사람 사이 전파가 많아요.",["계절 건강","손 씻기"],[],[],"비누와 흐르는 물로 30초 이상, 화장실 다녀온 뒤와 밥 먹기 전에 꼭 씻어요. 음식은 속까지 85℃ 이상에서 1분 넘게 익히고, 증상이 사라진 뒤에도 48시간은 등원·등교를 쉬라고 권해요.",[["뉴시스","https://newsis.com/view/NISX20261204_0003895498"]]],
+ ["grow","all","","다음 주 화요일은 동지","12.22 오전 5시 50분 · 중동지","밤이 가장 긴 동지가 다음 주 화요일이에요. 올해는 음력 11월 14일이라 중동지로, 팥죽이나 팥떡 중 골라 먹으면 된대요. 애동지에만 아이에게 팥죽을 쑤지 않는 풍습이 있어 올해와는 상관없어요.",["계절","절기"],[],[],"월요일 그림자 실험과 이어서 \"이제 낮이 다시 길어진대\" 하고 이야기해 주세요. 조리한 팥죽은 2시간 안에 먹고 남은 건 바로 냉장해요.",[["위키트리","https://www.wikitree.co.kr/articles/1181194"]]],
+ ["grow","all","","우엉은 어떤 채소일까?","도전 재료 이야기 거리","우엉은 뿌리채소 중에서도 식이섬유가 풍부하기로 손꼽히는 채소예요. 농식품정보누리 1월 제철 안내엔 우엉조림, 우엉차, 우엉김밥이 대표 메뉴로 실려 있어요. 껍질에 향과 영양이 많아 칼등으로 살짝만 긁어 내요.",["계절","제철"],[],[],"\"김밥 속 갈색 막대가 이거래\" 하고 김밥을 보여 주면 낯선 뿌리가 아는 음식이 돼요. 리본칩을 잘 먹었으면 다음엔 우엉조림 김밥으로 한 단계 넓혀 보세요.",[["겨울 제철 재료","https://www.yugacrew.com/crewletter/winter-side-dishes-season-ingredients"],["우엉 손질","https://www.wikitree.co.kr/articles/1176701"]]]
+];
+let tab="play",who="all";
+try{const s=JSON.parse(localStorage.getItem("dadada")||"{}");if(s.tab)tab=s.tab;if(s.who)who=s.who}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pass=r=>who==="all"?true:who==="together"?r[1]==="all":(r[1]===who||r[1]==="all");
+function render(){
+  $("tabs").innerHTML=TABS.map(t=>`<button class="tab" role="tab" aria-selected="${t.id===tab}" data-tab="${t.id}">${t.name}<small>${t.sub} · ${D.filter(r=>r[0]===t.id&&pass(r)).length}</small></button>`).join("");
+  $("seg").innerHTML=[["all","✨ 전체"],["k4","👭 다솔·다정"],["k9","🎒 다연"],["together","💛 셋이"]].map(([k,l])=>`<button aria-pressed="${k===who}" data-who="${k}">${l}</button>`).join("");
+  const rows=D.filter(r=>r[0]===tab&&pass(r)).sort((a,b)=>(b[11]||0)-(a[11]||0));
+  const T=TABS.find(t=>t.id===tab);
+  $("lead").innerHTML=`<b>${T.name} · ${rows.length}개</b>${LEAD[tab]}`;
+  $("grid").innerHTML=rows.map(r=>`<article class="card${r[11]?" hot":""}">
+    ${r[12]?`<a class="thumb" href="https://www.youtube.com/watch?v=${esc(r[12])}" target="_blank" rel="noopener" aria-label="${esc(r[3])} 유튜브에서 보기"><img src="https://i.ytimg.com/vi/${esc(r[12])}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>`:""}
+    <div class="top">${r[11]?'<span class="star">이번 주 픽</span>':""}<span class="who ${r[1]}">${WHO[r[1]]}</span>${r[2]?`<span class="kind">${KIND[r[2]]}</span>`:""}${r[6].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <h3>${esc(r[3])}</h3><div class="by">${esc(r[4])}</div>${r[13]?`<div class="ch">📺 ${esc(r[13])}</div>`:""}<p>${esc(r[5])}</p>
+    ${r[7].length?`<div class="mats">${r[7].map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}
+    ${r[8].length?`<ol class="steps">${r[8].map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}
+    ${r[9]?`<div class="tip"><b>💡 ${r[0]==="video"?"보고 나서":"엄마 팁"}</b> ${esc(r[9])}</div>`:""}
+    ${r[10].length?`<div class="links">${r[10].map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:""}
+  </article>`).join("")||`<p class="note">이번 주엔 이 조합의 내용이 없어요.</p>`;
+  try{localStorage.setItem("dadada",JSON.stringify({tab,who}))}catch(e){}
+}
+$("srclist").innerHTML=SRC.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab],[data-who]");if(!b)return;
+  if(b.dataset.tab)tab=b.dataset.tab;else who=b.dataset.who;render();
+  if(b.dataset.tab)$("lead").scrollIntoView({block:"nearest"});});
+render();
+</script>
+
+</body>
+</html>
